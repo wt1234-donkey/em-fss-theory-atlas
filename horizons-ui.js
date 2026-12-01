@@ -11,7 +11,7 @@
     'quantized-mode':{label:'单个电磁本征模式在量子化后具有离散的能量台阶',
       shape:'<path d="M106 258 H551 M142 249 V46" stroke="#91acb7" stroke-width="3"/><path d="M164 241 H524 M164 187 H524 M164 133 H524 M164 79 H524" stroke="#84e7d7" stroke-width="3"/><text x="188" y="232">n=0，½ℏω</text><text x="188" y="179">n=1，3/2ℏω</text><text x="188" y="125">n=2，5/2ℏω</text><text x="42" y="43">能量</text><text x="360" y="292">单一模式的光子数</text>'},
     'born-inversion':{label:'多角度复场测量约束介电对比的反演，有限采样可能非唯一',
-      shape:'<path d="M55 77 L232 148 M55 235 L232 160 M568 77 L397 144 M568 235 L397 169" stroke="#86e9d5" stroke-width="3" marker-end="url(#harr)"/><rect x="233" y="95" width="166" height="125" rx="13" fill="#345468"/><text x="259" y="151">Δε(r)</text><text x="259" y="180">未知结构</text><text x="51" y="53">多角度激励</text><text x="456" y="53">复幅相数据</text><text x="71" y="288">弱散射线性化后反演；再用完整全波正演验证</text>'}
+      shape:'<path d="M55 77 L232 148 M55 235 L232 160 M568 77 L397 144 M568 235 L397 169" stroke="#86e9d5" stroke-width="3" marker-end="url(#harr)"/><rect x="233" y="95" width="166" height="125" rx="13" fill="#345468"/><text x="259" y="151">Δε_r(r)</text><text x="259" y="180">未知结构</text><text x="51" y="53">多角度激励</text><text x="456" y="53">复幅相数据</text><text x="71" y="288">弱散射线性化后反演；再用完整全波正演验证</text>'}
   };
   const prefix='<defs><marker id="harr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#8ce9d6"/></marker></defs><rect width="640" height="320" fill="#102537"/>';
   function draw(){
