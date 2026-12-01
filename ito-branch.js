@@ -1,0 +1,116 @@
+/* Version 8: conductive sheets, patterned ITO, substrates, and spectral diagnosis. */
+(function(){
+  'use strict';
+  const A=window.ATLAS;
+  A.lessons.push(
+    {id:'uniform-sheet-transmission',chapter:'wave',title:'均匀导电薄片：透射、反射与最高吸收',level:'专题推导',time:32,
+      history:'从 Maxwell 切向边界条件可直接求零厚度电阻片的透射；它是识别图案共振前必须建立的材料基线。',
+      idea:'一张频率无关的均匀纯电阻片只提供分流导纳，本身不会凭空生成窄带透射窗。',
+      steps:[['定义场与片','两侧为相同、无损媒质且正入射，片电流 J_s=Y_s E_t，特征阻抗 η；场幅度归一化为入射 E_i。'],['切向电场连续','在薄片处 E_i+E_r=E_t，即 1+r=t；磁场跳变给 (E_i−E_r−E_t)/η=Y_s E_t。'],['联立解散射','消去 r 得 t=2/(2+ηY_s)，r=−ηY_s/(2+ηY_s)；需复数 Y_s 才能描述频散与电抗。'],['做功率账本','R=|r|²、T=|t|²，A=4 Re(ηY_s)/|2+ηY_s|²；无源片要求 Re Y_s≥0。'],['检验极限','纯实片最大 A=1/2，发生在 ηY_s=2；若片阻、媒质和厚度都不随频率变，T 亦不随频率变。']],
+      formula:'t=2/(2+ηY_s)，r=−ηY_s/(2+ηY_s)，A=4Re(ηY_s)/|2+ηY_s|²',
+      figure:'sheet',use:'先用实测 ITO 片阻建立 2–40 GHz 均匀片基线，再比较图案是否引入额外透射峰或谷。',
+      caution:'50% 吸收上限只对两侧相同、单层、独立的纯电薄片适用；PET、背板、腔体、磁响应或多模都可改变它。',
+      symbols:['Ys','Rs','eta','S11','S21','Aabs']},
+    {id:'sheet-angle-pol',chapter:'wave',title:'ITO 薄片斜入射：TE/TM 波导纳',level:'专题推导',time:29,
+      history:'斜入射时 TE 与 TM 的切向电、磁场比例不同，给宽角薄膜和 FSS 的响应带来系统差异。',
+      idea:'同一片导纳对 TE/TM 看见的自由空间导纳不同，角度增加时透射趋势未必一致。',
+      steps:[['规定切向场归一化','在各向同性无损同侧媒质内以切向 E 定义 t 和 r；只考虑镜面零级。'],['写波导纳','TE 的 Y_w=cosθ/η，TM 的 Y_w=1/(ηcosθ)；两者在正入射均为 1/η。'],['复用边界方程','相同媒质两侧 t_pol=2Y_w,pol/(2Y_w,pol+Y_s)，r_pol=−Y_s/(2Y_w,pol+Y_s)。'],['核查功率','相同入射、出射媒质时 R=|r|²、T=|t|²；不同媒质时需乘两侧实功率导纳比。'],['接到宽角设计','比较固定 Y_s 与可随横向波矢改变的图案 Y_s(ω,k_t,pol)，区分波阻抗效应与空间色散。']],
+      formula:'Y_TE=cosθ/η，Y_TM=1/(ηcosθ)，t_pol=2Y_pol/(2Y_pol+Y_s)',
+      figure:'angle',use:'解释 ±60° 角域中 ITO 层与 FSS 的 TE/TM 插损差异。',
+      caution:'仅对相同均匀媒质和独立局域纯电片有效；临界角、基板、交叉极化与衍射需要多端口处理。',
+      symbols:['Ys','ZTE','ZTM','theta','eta','S21']},
+    {id:'ito-ac-sheet',chapter:'guide',title:'ITO 的复片电导、直流片阻与光学透明',level:'专题推导',time:30,
+      history:'透明导电氧化物同时牵涉载流子输运和可见光透射；微波片阻与可见光透明率是两套不同测量量。',
+      idea:'直流片阻只能在薄且均匀、频散可忽略时近似代替微波复片阻抗。',
+      steps:[['从体电导到片导纳','若膜厚 d 远小于波长与相关场变化尺度，电场跨膜近均匀，则 Y_s(ω)≈σ(ω)d，单位 S/□。'],['取直流极限','均匀连续膜的 R_□,dc≈1/[σ_dc d]；若 d、薄膜连续性或载流子散射改变，不能只用标称片阻。'],['给出简单频散','采用 e^{+jωt} 的 Drude 形式 σ(ω)=σ_dc/(1+jωτ)，仅为载流子模型的起点。'],['分清光与微波','可见光透射率按光谱和探测权重定义；微波透射功率则来自校准的 S 参数及端口归一化。'],['形成测量闭环','实测 R_□,dc、膜厚、PET 的 ε_r(f)、微波复 S₁₁/S₂₁，再检验是否需要复 Y_s(f) 和粗糙/裂纹模型。']],
+      formula:'Y_s(ω)≈σ(ω)d；R_□,dc≈1/(σ_dc d)；σ_Drude=σ_dc/(1+jωτ)',
+      figure:'material',use:'设置 CST 中 ITO 薄层参数，避免把可见光透明率直接当 38 GHz 透射率。',
+      caution:'ITO 薄膜可表现出晶界、缺陷和非 Drude 频散；材料片阻不等于图案整体的等效片阻抗。',
+      symbols:['Ys','Rs','sigmaFilm','dFilm','tauFilm','S21']},
+    {id:'pet-slab-transfer',chapter:'line',title:'PET 基板传输矩阵与薄膜基线去嵌',level:'专题推导',time:31,
+      history:'薄膜沉积在 PET 上时，两个介质界面与传播相位共同决定测得的透射，单独的电阻片式不再足够。',
+      idea:'先算 PET 裸片，再把片导纳接在界面上，比较两者才能辨识图案引起的频谱变化。',
+      steps:[['测定基板','给 PET 厚度 h、复 ε_r(f)、相应 Z_d 与 β_d；法向入射时 β_d=k₀√ε_r。'],['写基板矩阵','以 e^{+jωt} 与左端到右端的 E,H 约定，M_d=[cosδ, jZ_d sinδ; j sinδ/Z_d, cosδ]，δ=β_d h。'],['串接薄膜','零厚度分流片 M_s=[1,0;Y_s,1]；片在前表面时 M=M_s M_d，换到后表面则次序改变。'],['转换为透射','两侧同一无损端口 Z₀，电场透射 t=2/(A+B/Z₀+C Z₀+D)，其中 M=[A,B;C,D]。'],['诊断趋势','分别计算空气/PET、ITO/PET、图案 ITO/PET 的复 S 参数，检查厚度、色散及参考面变化。']],
+      formula:'M=M_s M_d；t=2/(A+B/Z₀+C Z₀+D)（同阻抗端口）',
+      figure:'line',use:'拆分你观察到的 ITO-PET 随频率下降的基线与图案引起的局域共振。',
+      caution:'斜入射需使用各层 TE/TM 波阻抗和纵向波数；薄膜厚度、界面粗糙、胶层及多次反射可能需要额外层。',
+      symbols:['Ys','epsrFilm','hPET','Z0','S11','S21']},
+    {id:'ito-pattern-resonance',chapter:'periodic',title:'ITO 图案为什么仍能形成透射峰与阻带',level:'专题推导',time:32,
+      history:'频率选择表面把连续片改为具有缝隙、电流路径和周期耦合的单元；电阻损耗会钝化谐振，却不抹掉几何频选。',
+      idea:'材料提供 R，几何和层间场提供 L、C；同样的 ITO 片阻可因图案拓扑得到完全不同的谱。',
+      steps:[['建立受控对照','保持 ITO 片阻、PET 厚度、周期、入射和求解器一致，仅改变连续膜与图案拓扑。'],['找储能来源','间隙积累电荷对应电容，回路电流与磁通对应电感；损耗由 ∫Re(Y_s)|E_t|²/2 在图案上分布。'],['构造局部电路','一条串联 RLC 的片导纳可写 Y_branch=1/[R+jωL+1/(jωC)]；在串联谐振处导纳增大，可形成透射谷。'],['构造透明通道','某些并联谐振或电流节点使有效片导纳在目标频段变小；这与前一步的串联阻带机制不同。'],['回到全波','读表面电流、缝隙场、S 相位、交叉极化和所有传播 Floquet 级；用参数扰动判别图案模与基板干涉。']],
+      formula:'Y_branch=1/[R+jωL+1/(jωC)]；f₀≈1/(2π√LC)（局部集总近似）',
+      figure:'fss',use:'为 ITO 环、贴片、开槽与双层结构的智能编码设计建立物理特征。',
+      caution:'局部 RLC 只在亚波长、单主导模附近解释趋势；拓扑、互耦和高阶模式不能只凭电路拟合断言。',
+      symbols:['Rs','Ys','Rbranch','L','C','f','S21']},
+    {id:'ito-loss-balance',chapter:'application',title:'ITO/PET 的透射、反射、吸收与各层损耗',level:'专题推导',time:30,
+      history:'透射降低可能是反射、材料耗散、交叉极化或衍射，透明吸波结构必须建立完整的功率账本。',
+      idea:'在同一入射功率下同时看全部传播通道与局域损耗积分，才能判断吸收是否真实。',
+      steps:[['归一化入射','各端口以相同功率归一化，计入反射和透射的同极化、交叉极化、传播衍射级。'],['对所有通道求和','R=Σ反射端口 P_m/P_inc，T=Σ透射端口 P_n/P_inc，A=1−R−T。'],['拆材料损耗','峰值相量下 ITO 片损耗 P_ITO=½∫Re(Y_s)|E_t|²dS；PET 的体损耗 P_PET=½ωε₀∫ε″_r|E|²dV。'],['与全局 A 比较','P_ITO+P_PET 与 A P_inc 应在数值收敛后接近；不一致提示遗漏端口、材料、边界或归一化问题。'],['分别报告窗口','在透射窗检验 |S₂₁|、插损与相位；在吸收带报告 A、R、T，说明角度、极化和平均方式。']],
+      formula:'A=1−ΣR_m−ΣT_n；P_ITO=½∫Re(Y_s)|E_t|²dS',
+      figure:'energy',use:'判断 2–40 GHz ITO FSR 的透射下降究竟是吸收、反射还是衍射失收。',
+      caution:'A=1−|S₁₁|²−|S₂₁|²仅在没有遗漏传播模且功率归一化一致时成立。',
+      symbols:['Aabs','Rpow','Tpow','Ys','E','S21']},
+    {id:'ito-fsr-decouple',chapter:'advanced-fss',title:'ITO 电阻层与带通层：通带隔离条件',level:'专题推导',time:31,
+      history:'透明 FSR 同时要求吸收与透射；研究通常先各自验证电阻层与带通层，再通过层间耦合综合。',
+      idea:'通带必须让高场避开有损电阻路径；吸收带则要让入射功率进入电阻并抑制反射。',
+      steps:[['独立测两个子结构','先分别求有损 ITO 图案层和带通 FSS 的 S 参数，在目标通带检查两者可透性。'],['定义通带损耗','被动片的平均损耗为 ½∫Re(Y_s)|E_t|²dS；通带处减小电阻路径上的 E_t 或电流可降低插损。'],['耦合多层','用间隔层传播相位与两片双向 S 矩阵级联，包含内部来回反射；间距过小还要保留倏逝耦合。'],['设计吸收带','调谐输入阻抗和耗散，使 R 小、T 小、P_ITO 大；匹配和透射应分别在指定频段检验。'],['明确不可移植数据','论文的工作频段与阈值不能直接证明目标 38 GHz 透射点；应重新扫 2–40 GHz 与 TE/TM ±5°。']],
+      formula:'通带 P_ITO∝∫Re(Y_s)|E_t|²dS→小；吸收带 A=1−R−T→大',
+      figure:'fsr',use:'把已完成的 38 GHz 带通 FSS 与 ITO 吸收层组合，并分别检查单层、级联、全波三级。',
+      caution:'低片阻 ITO 可以经图案和耦合实现透射窗；不可将“材料低片阻”等同于“整片结构低插损”。',
+      symbols:['Ys','Rs','S21','Aabs','hPET','E']},
+    {id:'sheet-parameter-retrieval',chapter:'method',title:'从复 S 参数反演片导纳及其可辨识性',level:'专题推导',time:30,
+      history:'微波薄膜表征用透射与反射同时估计复片电导，并通过基板去嵌检验结果；单幅度曲线通常不足以反演材料。',
+      idea:'理想对称薄片可以解析反演；有 PET、图案和多模时必须带模型、相位与不确定度共同拟合。',
+      steps:[['校准参考面','记录空夹具、PET 裸片与 ITO/PET 的复数 S₁₁、S₂₁，并统一端口功率与电场归一化。'],['验证薄片恒等式','同一媒质、单个电薄片有 t=1+r；显著不符时先检查基板、磁响应、参考面或多模。'],['求理想片导纳','由 t=2/(2+ηY_s) 得 Y_s=(2/η)(1/t−1)；需要复 t 而非仅 |t|。'],['推广多层拟合','以基板传输矩阵与频率相关 Y_s(f) 正演复 S，再做参数拟合；比较参数相关性与留出频点。'],['列误差项','片阻与厚度离散、PET ε 与 tanδ、胶层、有限波束、端口模截断都可造成相同的透射趋势。']],
+      formula:'Y_s=(2/η)(1/t−1)（同媒质、单纯电薄片）',
+      figure:'ports',use:'从 CST 和实测数据中判断 ITO 片阻是否真随频率变化，以及多种图案是否可辨识。',
+      caution:'把有 PET 的透射幅值直接代入单薄片反演式会产生虚假的频散；单频 S₂₁ 幅值不能唯一识别图案。',
+      symbols:['Ys','eta','S11','S21','epsrFilm','Rs']},
+    {id:'causal-material-response',chapter:'guide',title:'因果介电响应与 Kramers–Kronig 核查',level:'专题推导',time:31,
+      history:'因果性要求材料在外场到达前不响应，因此频域实部与损耗部由解析性联系；它约束宽频 ITO/PET 拟合。',
+      idea:'不能为每个频点独立任意指定材料实部与损耗部，还声称模型代表同一个被动材料。',
+      steps:[['写时间卷积','线性材料 P(t)=ε₀∫₀∞χ(τ)E(t−τ)dτ；积分从零开始表示因果。'],['连到复响应','在 e^{+jωt} 下 χ(ω)=∫₀∞χ(τ)e^{−jωτ}dτ；被动损耗常写 χ″_loss=−Imχ≥0。'],['写色散关系','当 χ(ω) 高频衰减且满足适用条件，χ′(ω)=(2/π)P∫₀∞Ωχ″_loss(Ω)/(Ω²−ω²)dΩ。'],['核查参数','对拟合的 ITO 复电导与 PET 复介电常数检查被动性、合理的频散与测量区间外假设。'],['辨明有限频带','2–40 GHz 的有限测量不能独自执行全频积分；应使用有物理约束的 Drude/Debye/Lorentz 模型或说明外推。']],
+      formula:'χ′(ω)=(2/π)P∫₀∞Ωχ″_loss(Ω)/(Ω²−ω²)dΩ，χ″_loss=−Imχ（e^{+jωt}）',
+      figure:'material',use:'筛掉随意插值造成的非物理 ITO/PET 参数，检查透射下降是否来自材料模型。',
+      caution:'关系式需满足线性、因果及合适的高频行为；有限带宽拟合与 DC 片阻不决定完整光学谱。',
+      symbols:['chi','omega','epsrFilm','sigmaFilm','S21']}
+  );
+  A.lessons.sort((a,b)=>A.chapters.findIndex(c=>c.id===a.chapter)-A.chapters.findIndex(c=>c.id===b.chapter));
+  Object.assign(window.SYMBOL_CATALOG,{
+    Rbranch:['R','图案等效电阻','Ω','局部串联 RLC 支路中的耗散电阻，与 ITO 标称片阻不同。','circuit'],
+    sigmaFilm:['σ','薄膜复体电导率','S/m','ITO 的频率相关体电导；在薄膜极限 Y_s≈σd。','material'],
+    dFilm:['d','ITO 膜厚','m','与 PET 基板厚度 h 分开记录。','length'],
+    tauFilm:['τ','载流子弛豫时间','s','简单 Drude 模型中的动量弛豫时间。','wave'],
+    epsrFilm:['ε_r','基板相对介电常数','1','PET 的频率相关复相对介电常数。','material'],
+    hPET:['h','PET 基板厚度','m','基板传播相位 δ=β_d h 的几何厚度。','length'],
+    Rpow:['R','总反射功率比例','1','所有传播反射模功率的归一化和。','power'],
+    Tpow:['T','总透射功率比例','1','所有传播透射模功率的归一化和。','power']
+  });
+  for(const l of A.lessons)if(l.symbols)window.SYMBOL_MAP[l.id]=l.symbols;
+  Object.assign(A.specialReferences,{
+    'uniform-sheet-transmission':{label:'材料表征原论文 · 薄膜边界与 S 参数',url:'https://www.mdpi.com/2079-9292/6/4/95'},
+    'sheet-angle-pol':{label:'MIT OCW · 斜入射波与边界条件',url:'https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/pages/lecture-notes/'},
+    'ito-ac-sheet':{label:'NIST · Microwave Characterization of Transparent Conducting Films',url:'https://www.nist.gov/publications/microwave-characterization-transparent-conducting-films'},
+    'pet-slab-transfer':{label:'MIT OCW · 薄膜电磁建模与 Drude',url:'https://ocw.mit.edu/courses/2-58j-radiative-transfer-spring-2006/pages/lecture-notes/'},
+    'ito-pattern-resonance':{label:'IEEE · ITO 图案宽带吸收与测量',url:'https://ieeexplore.ieee.org/document/11665554/'},
+    'ito-loss-balance':{label:'IEEE · ITO/PET 透明超表面吸收与屏蔽',url:'https://ieeexplore.ieee.org/document/11665554/'},
+    'ito-fsr-decouple':{label:'Optica · ITO 柔性透明频率选择吸透结构',url:'https://doi.org/10.1364/OE.532805'},
+    'sheet-parameter-retrieval':{label:'NIST · 从复 S 参数求薄膜表面电导',url:'https://www.nist.gov/publications/microwave-characterization-transparent-conducting-films'},
+    'causal-material-response':{label:'MIT OCW · 材料色散与 Kramers–Kronig',url:'https://ocw.mit.edu/courses/2-58j-radiative-transfer-spring-2006/resources/chap6_solid_prop/'}
+  });
+  A.derivationPaths.push(
+    {name:'ITO 基线：从片阻到可测透射',summary:'片电导 → TE/TM 边界 → PET 多次反射 → 复 S 参数反演',ids:['ito-ac-sheet','uniform-sheet-transmission','sheet-angle-pol','pet-slab-transfer','sheet-parameter-retrieval']},
+    {name:'ITO 图案：从几何储能到频率选择',summary:'连续片基线 → 图案 RLC → 多模功率 → 层间通带隔离',ids:['uniform-sheet-transmission','ito-pattern-resonance','multimode-s','ito-loss-balance','ito-fsr-decouple']},
+    {name:'宽频材料：从因果参数到实验闭环',summary:'色散约束 → 基板去嵌 → 损耗分区 → 自由空间校准',ids:['causal-material-response','pet-slab-transfer','ito-loss-balance','measurement']}
+  );
+  A.coverageAudit=[
+    {title:'经典电磁场与传播',status:'已有主干',details:'Maxwell、边界、守恒、辐射、导波、散射和能量账本。',ids:['maxwell','boundary','poynting','equivalence-huygens']},
+    {title:'ITO/PET 薄膜与图案',status:'第 8 版补强',details:'均匀片解析基线、TE/TM 斜入射、复片电导、PET 传输矩阵、几何 RLC 与谱线诊断。',ids:['uniform-sheet-transmission','sheet-angle-pol','ito-ac-sheet','pet-slab-transfer','ito-pattern-resonance']},
+    {title:'FSR 功率与通带',status:'第 8 版补强',details:'区分反射、透射、吸收和材料损耗，并将电阻层与带通层独立验证后级联。',ids:['ito-loss-balance','ito-fsr-decouple','s-cascade','multimode-s']},
+    {title:'材料反演与因果性',status:'第 8 版补强',details:'复 S 参数反演、基板去嵌、Kramers–Kronig 与有限带宽限制。',ids:['sheet-parameter-retrieval','causal-material-response','measurement']},
+    {title:'周期结构与罩体',status:'已有研究主线',details:'Floquet、GSTC、特征模、宽角等效电路、有限曲面和天线波束。',ids:['floquet','gstc-synthesis','characteristic-modes','spatial-circuit','curved-physical-optics']},
+    {title:'延伸场论',status:'已有入门',details:'等离子体、旋磁、非线性、Mie 散射、光子晶体、热辐射和单模量子化。',ids:['cold-plasma','gyrotropic-bias','nonlinear-polarization','mie-sphere','quantized-mode']},
+    {title:'尚未完整覆盖',status:'持续拓展',details:'等离子体动力学、量子探测、主动器件稳定性、复杂无序介质及多尺度热力耦合仍需系统推导；专题数量不代表整个电磁理论完整。',ids:[]}
+  ];
+})();
