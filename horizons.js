@@ -86,14 +86,15 @@
     {id:'born-inversion',chapter:'method',title:'Born 近似、逆散射与参数可辨识性',level:'补充推导',time:31,
       history:'逆散射从测得的外场反推材料或几何；Born 一阶近似把弱散射非线性问题化为近似线性积分。',
       idea:'散射场近似为背景入射场与介电对比的加权积分，但有限角度与噪声会造成非唯一。',
-      steps:[['选背景','给定已知背景介电常数 ε_b 和相应格林函数 G_b，令对比 Δε(r)=ε(r)−ε_b。'],['写体积分方程','按统一的算子/核定义，散射场由 G_b、Δε 与真实总场 E_total 的卷积积分决定。'],['作一阶线性化','弱对比且多重散射可忽略时，以 E_inc 替代积分中的 E_total，得到 E_sca≈k₀²∫G̿_b Δε E_inc dV（核符号由定义决定）。'],['建立测量算子','对多个频率、角度、极化采集复幅相数据 y≈KΔε+噪声；不足的视角在参数空间产生不可观测方向。'],['带正则化重建','以物理边界、稀疏/平滑先验及制造参数约束求解，再用完整 Maxwell 正演和留出测量验证。']],
-      formula:'E_sca≈k₀²∫G̿_b(r,r′)Δε(r′)E_inc(r′)dV′（一阶 Born）',figure:'field',
+      steps:[['选背景','给定已知背景相对介电常数 ε_{r,b} 和相应电场并矢格林函数 G̿_b，定义无量纲对比 Δε_r(r)=ε_r(r)−ε_{r,b}。'],['写体积分方程','令 G̿_b 满足背景算子 (∇×∇×−k₀²ε_{r,b})G̿_b=I̿δ；散射场由 G̿_b、Δε_r 与真实总场 E_total 的体积分给出。'],['作一阶线性化','弱对比且多重散射可忽略时，以 E_inc 替代积分中的 E_total，得到 E_sca≈k₀²∫G̿_b Δε_r E_inc dV。'],['建立测量算子','对多个频率、角度、极化采集复幅相数据 y≈KΔε_r+噪声；不足的视角在参数空间产生不可观测方向。'],['带正则化重建','以物理边界、稀疏/平滑先验及制造参数约束求解，再用完整 Maxwell 正演和留出测量验证。']],
+      formula:'E_sca≈k₀²∫G̿_b(r,r′)Δε_r(r′)E_inc(r′)dV′（一阶 Born，Δε_r 无量纲）',figure:'field',
       use:'由实测 FSS S 参数反推片阻/间隙/介电偏差，并理解 AI 代理反演的非唯一性。',
       caution:'强共振、高对比与多层多次散射通常使一阶 Born 失效；仅凭单一 S₂₁ 曲线不能唯一确定图案。',
-      symbols:['E','epsilon','Gdyad','S21','xdesign','k']}
+      symbols:['E','deltaEpsR','Gdyad','S21','xdesign','k']}
   );
   A.lessons.sort((a,b)=>A.chapters.findIndex(c=>c.id===a.chapter)-A.chapters.findIndex(c=>c.id===b.chapter));
   Object.assign(window.SYMBOL_CATALOG,{
+    deltaEpsR:['Δε_r','相对介电常数对比','1','目标与背景相对介电常数之差；Born 体积分中的无量纲散射势。','material'],
     kappaG:['κ','旋磁耦合系数','H/m','横向磁导张量中的偏置相关耦合项。','material'],
     omegaP:['ω_p','等离子体角频率','rad/s','自由载流子密度与有效质量决定的特征频率。','wave'],
     nuColl:['ν','载流子碰撞频率','s⁻¹','简化 Drude 模型中的动量弛豫速率。','material'],
