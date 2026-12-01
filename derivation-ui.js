@@ -29,7 +29,7 @@
     if(!id){
       const topics=app.querySelector('#topics');
       if(!topics||app.querySelector('#derivation-paths'))return;
-      topics.insertAdjacentHTML('beforebegin','<section class="pathways" id="derivation-paths"><div class="section-head"><div><div class="eyebrow">DERIVATION PATHS</div><h2>从场方程走到研究指标</h2></div><p>沿四条路径依次阅读，查看每一步的来源、公式和适用范围</p></div><div class="pathways-grid">'+paths.map((p,i)=>'<div class="pathway"><small>推导主线 '+String(i+1).padStart(2,'0')+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.summary)+'</p><div class="derivation-links">'+p.ids.map(link).join('')+'</div></div>').join('')+'</div></section>');
+      topics.insertAdjacentHTML('beforebegin','<section class="pathways" id="derivation-paths"><div class="section-head"><div><div class="eyebrow">DERIVATION PATHS</div><h2>从场方程走到研究指标</h2></div><p>沿 '+paths.length+' 条路径依次阅读，查看每一步的来源、公式和适用范围</p></div><div class="pathways-grid">'+paths.map((p,i)=>'<div class="pathway"><small>推导主线 '+String(i+1).padStart(2,'0')+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.summary)+'</p><div class="derivation-links">'+p.ids.map(link).join('')+'</div></div>').join('')+'</div></section>');
     }
   }
   app.addEventListener('click',e=>{const a=e.target.closest('a[data-open-lesson]');if(a){e.preventDefault();location.hash='#/lesson/'+a.dataset.openLesson;window.scrollTo(0,0);}});
