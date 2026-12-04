@@ -21,7 +21,7 @@
     const hero=app.querySelector('.hero');if(!hero||app.querySelector('#deep-derivation-index'))return;
     const ids=Object.keys(details).filter(key=>lesson(key));
     const groups=atlas.chapters.map(ch=>({chapter:ch,items:ids.map(lesson).filter(item=>item.chapter===ch.id)})).filter(g=>g.items.length);
-    hero.insertAdjacentHTML('afterend','<section class="deep-index" id="deep-derivation-index"><div class="section-head"><div><div class="eyebrow">STEP-BY-STEP / V19</div><h2>逐式推导专题</h2></div><p>已展开 '+ids.length+' / '+lessons.length+' 个专题；选择一条主线深入</p></div><p class="deep-index-intro">每一题注明假设、边界和相量约定，把起始方程、代入、消元、结果与极限检查分开呈现。</p><div class="deep-index-grid">'+groups.map(group=>'<div class="deep-index-group"><h3>'+esc(group.chapter.name)+'</h3><div>'+group.items.map(item=>'<a href="#/lesson/'+encodeURIComponent(item.id)+'">'+esc(item.title)+' <span>↗</span></a>').join('')+'</div></div>').join('')+'</div></section>');
+    hero.insertAdjacentHTML('afterend','<section class="deep-index" id="deep-derivation-index"><div class="section-head"><div><div class="eyebrow">STEP-BY-STEP / V20</div><h2>逐式推导专题</h2></div><p>已展开 '+ids.length+' / '+lessons.length+' 个专题；选择一条主线深入</p></div><p class="deep-index-intro">每一题注明假设、边界和相量约定，把起始方程、代入、消元、结果与极限检查分开呈现。</p><div class="deep-index-grid">'+groups.map(group=>'<div class="deep-index-group"><h3>'+esc(group.chapter.name)+'</h3><div>'+group.items.map(item=>'<a href="#/lesson/'+encodeURIComponent(item.id)+'">'+esc(item.title)+' <span>↗</span></a>').join('')+'</div></div>').join('')+'</div></section>');
   }
   let pending=false;
   new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;draw()})}}).observe(app,{childList:true,subtree:false});
